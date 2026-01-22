@@ -1,0 +1,597 @@
+# ===========================
+#  ������ �������� ���
+# ===========================
+symbols:
+  - "COMMONUSDT"
+  - "ANIMEUSDT"
+  - "VVVUSDT"
+  - "HANAUSDT"
+  - "BANANAS31USDT"
+  - "CLANKERUSDT"
+  - "4USDT"
+  - "ASRUSDT"
+  - "USELESSUSDT"
+  - "GIGGLEUSDT"
+  - "AXLUSDT"
+  - "AVAAIUSDT"
+  - "BRUSDT"
+  - "BARDUSDT"
+  - "COMPUSDT"
+  - "BEATUSDT"
+  - "COREUSDT"
+  - "ICNTUSDT"
+  - "FFUSDT"
+  - "FLOWUSDT"
+  - "NIGHTUSDT"
+  - "DBRUSDT"
+  - "SYRUPUSDT"
+  - "MIRAUSDT"
+  - "ALCHUSDT"
+  - "HUSDT"
+  - "SUSHIUSDT"
+  - "RLSUSDT"
+  - "MAGMAUSDT"
+  - "POWERUSDT"
+  - "LIGHTUSDT"
+  - "PYTHUSDT"
+  - "RAVEUSDT"
+  - "PIPPINUSDT"
+  - "MEUSDT"
+  - "KGENUSDT"
+  - "JCTUSDT"
+  - "IRYSUSDT"
+  - "STBLUSDT"
+  - "ARIAUSDT"
+  - "ESPORTSUSDT"
+  - "KASUSDT"
+  - "MYXUSDT"
+  - "FLOCKUSDT"
+  - "BLESSUSDT"
+  - "MANTAUSDT"
+  - "MAGICUSDT"
+  - "MEMEUSDT"
+  - "PONKEUSDT"
+  - "WIFUSDT"
+  - "BRETTUSDT"
+  - "PEOPLEUSDT"
+  - "ROSEUSDT"
+  - "ANKRUSDT"
+  - "KAVAUSDT"
+  - "ZKUSDT"
+  - "ZKPUSDT"
+  - "DOODUSDT"
+  - "PIEVERSEUSDT"
+  - "EVAAUSDT"
+  - "BOBAUSDT"
+  - "GRASSUSDT"
+  - "MONUSDT"
+  - "LABUSDT"
+  - "CYSUSDT"
+  - "USUSDT"
+  - "YBUSDT"
+  - "FOLKSUSDT"
+  - "RDNTUSDT"
+  - "SPKUSDT"
+  - "GMTUSDT"
+  - "MOVEUSDT"
+  - "STABLEUSDT"
+  - "CHILLGUYUSDT"
+  - "SPELLUSDT"
+  - "XPLUSDT"
+  - "WETUSDT"
+  - "XPINUSDT"
+  - "HYPERUSDT"
+  - "PUFFERUSDT"
+  - "PNUTUSDT"
+  - "TOWNSUSDT"
+  - "TNSRUSDT"
+  - "ZEREBROUSDT"
+
+# ===========================
+#  Hot-reload ������ �������
+# ===========================
+symbols_reload:
+  enabled: true
+  source: "file"  # config | file
+  file_path: "C:/Users/Administrator/PycharmProjects/Salesdlya TG GUI/symbols/symbols.yaml"
+  file_format: "yaml_list"   # yaml_list | txt_lines
+  reload_interval_seconds: 180
+  apply_removals: true
+
+# ===========================
+#  ������� ���������� ���������
+# ===========================
+tick_interval_seconds: 3.0
+warmup_ticks: 3
+global_cooldown_seconds: 2.0
+signal_cooldown_seconds: 300.0
+signal_output: "console"
+live_mode: true
+
+# ===========================
+#  Bybit API
+# ===========================
+bybit_network: "mainnet"
+bybit_api_key: ""
+bybit_api_secret: ""
+
+bybit:
+  category_spot: "spot"
+  category_perp: "linear"
+  rate_limit_trades_per_second: 20.0
+  rest_timeout_seconds: 7.0
+
+  rest_retry:
+    enabled: true
+    max_attempts: 3
+    backoff_base_seconds: 0.6
+    backoff_max_seconds: 8.0
+    jitter_ratio: 0.25
+    non_retryable_errcodes: [10001, 10002, 10003, 10004, 10005, 10006, 10010, 10016, 10017]
+    non_retryable_http_statuses: [400, 401, 403, 404]
+
+  ws_ping_interval_seconds: 15.0
+  ws_ping_timeout_seconds: 10.0
+  ws_reset_min_interval_seconds: 5.0
+  ws_reset_window_seconds: 60.0
+  ws_reset_max_in_window: 3
+  ws_reset_block_log_throttle_seconds: 20.0
+
+  rest_log_slow_seconds: 2.5
+  rest_log_payload: false
+
+# ===========================
+#  �������� / TTL / staging
+# ===========================
+antispam:
+  enabled: true
+  symbol_ttl_seconds: 400.0
+
+stages:
+  pump_start:
+    ttl_seconds: 250.0
+  dump_start:
+    ttl_seconds: 250.0
+  accum_start:
+    ttl_seconds: 360.0
+  dist_start:
+    ttl_seconds: 360.0
+  squeeze:
+    ttl_seconds: 330.0
+  liquidation_slam:
+    ttl_seconds: 300.0
+
+# ===========================
+#  �������� (pump/dump/accum/dist/squeeze/liquidation_slam)
+# ===========================
+signal_limits:
+  score_thresholds:
+    pump_start: 0.72
+    dump_start: 0.72
+    accum_start: 0.75
+    dist_start: 0.75
+    squeeze: 0.70
+    liquidation_slam: 0.70
+
+scenarios:
+  pump_start:
+    direction: long
+    base_weight: 1.0
+    vol_spike_threshold: 5.0
+    vol_spike_min: 3.0
+    price_move_min: 0.25
+    oi_confirm: true
+    funding_bonus: true
+    max_funding_percent: 0.03
+  dump_start:
+    direction: short
+    base_weight: 1.0
+    vol_spike_threshold: 5.0
+    vol_spike_min: 3.0
+    price_move_max: -0.25
+    oi_confirm: true
+    funding_bonus: true
+    max_funding_percent: 0.03
+  accum_start:
+    direction: long
+    base_weight: 0.85
+    vol_spike_threshold: 4.5
+    vol_spike_min: 3.0
+    oi_confirm: true
+    funding_bonus: true
+    max_funding_percent: 0.03
+  dist_start:
+    direction: short
+    base_weight: 0.85
+    vol_spike_threshold: 4.5
+    vol_spike_min: 3.0
+    oi_confirm: true
+    funding_bonus: true
+    max_funding_percent: 0.03
+  squeeze:
+    direction: neutral
+    base_weight: 0.9
+    vol_spike_threshold: 5.0
+    funding_extreme_threshold: 0.015
+    liq_burst_threshold: 50000.0
+  liquidation_slam:
+    direction: neutral
+    base_weight: 0.95
+    liq_burst_usdt: 40000.0
+    vol_spike_min: 3.0
+    oi_change_threshold: 0.5
+
+# ===========================
+#  �������� (context metrics)
+# ===========================
+context:
+  btc_symbol: "BTCUSDT"
+  btc_correlation_window: 120
+  liquidity_thresholds:
+    high: 600000.0
+    mid: 200000.0
+  htf_windows: [240, 1440]
+
+# ===========================
+#  ������� �����������/������
+# ===========================
+liquidity_filter:
+  enabled: true
+  min_bid_depth_usdt: 3000.0
+  min_ask_depth_usdt: 3000.0
+  max_spread_percent: 0.6
+
+spread_risk:
+  warning_threshold_percent: 0.35
+  critical_threshold_percent: 0.5
+
+# ===========================
+#  Fundamentals (BYBIT ������ CMC!)
+# ===========================
+fundamentals:
+  # CMC �������� - �������� �����������
+  cmc_enabled: false
+  cmc_base_url: "https://pro-api.coinmarketcap.com/v1"
+  cmc_api_key: ""
+  cmc_timeout_seconds: 8.0
+  cmc_refresh_seconds: 300.0
+  cmc_ttl_seconds: 3600.0
+  cmc_info_ttl_seconds: 86400.0
+
+  # �������� ��������� fundamentals ����� Bybit
+  bybit_fundamentals_enabled: true
+  bybit_fundamentals_refresh_seconds: 300.0
+  bybit_fundamentals_ttl_seconds: 3600.0
+
+  coinranking_enabled: true
+  coinranking_base_url: "https://api.coinranking.com/v2"
+  coinranking_api_key: "coinranking0a453559f908e27d061ecd44258db9d080ded621b3aa664a"
+  coinranking_timeout_seconds: 8.0
+  coinranking_refresh_seconds: 300.0
+
+  cryptocompare_enabled: true
+  cryptocompare_base_url: "https://min-api.cryptocompare.com"
+  cryptocompare_api_key: "${CRYPTOCOMPARE_API_KEY}"
+  cryptocompare_timeout_seconds: 8.0
+  cryptocompare_refresh_seconds: 300.0
+
+  symbol_overrides: {}
+
+# ===========================
+#  Episode store
+# ===========================
+episode_store:
+  db_path: "data/episodes.sqlite"
+  label_per_tick: 3
+  label_every_seconds: 15.0
+  label_timeframe_minutes: 5
+  label_timeframe: null
+
+episode_collector:
+  service_tick_enabled: true
+
+# ===========================
+#  Gradient store (GB DB)
+#  �����: ��������� ��������� ��� �������������� ����������� �� (����/���)
+# ===========================
+gradient_store:
+  enabled: true
+  db_path: "data/gradient_store.sqlite"
+  features_version: "v1"
+
+  dedup_window_seconds: 60
+  esc_min_time_seconds: 5
+  esc_oi_change_abs_percent: 1.5
+  esc_oi_zscore_abs: 1.0
+  esc_vol_spike_ratio: 1.5
+  esc_price_move_abs_percent: 0.5
+  esc_liq_burst_usdt: 50000.0
+
+  log_insert_attempts: true
+  log_payload_missing: true
+  log_duplicate_reasons: true
+  log_price_tasks: true
+
+  track_future_prices: true
+  # ����������� ���������: �� 1 ���� �� 3 ����
+  horizons_minutes: [60, 120, 240, 480, 1440, 2880, 4320]
+  tick_batch_size: 100
+  max_task_attempts: 30
+
+  # backward-compat aliases
+  price_tracking_enabled: true
+  price_tracking_horizons_minutes: [60, 120, 240, 480, 1440, 2880, 4320]
+  price_tracking_max_per_tick: 100
+  price_tracking_rest_fallback: true
+
+  labeling:
+    enabled: false
+    label_per_tick: 3
+    label_every_seconds: 15.0
+    horizons_minutes: [60, 120, 240, 480, 1440, 2880, 4320]
+    max_candles_limit: 1000
+    timeframe_minutes: 5
+    timeframe: null
+
+# ===========================
+#  GB pipeline (trainer/predictor/router)
+#  ��������: ����������� ��������� � TP/SL ��� ������� �������� ��
+# ===========================
+gb:
+  enabled: true
+
+  models_dir: "models/gb"
+
+  # ����������� ���������: 1�, 2�, 4�, 8�, 1�, 2�, 3�
+  horizons_minutes: [60, 120, 240, 480, 1440, 2880, 4320]
+
+  grid_version: "v2"
+  
+  # TP/SL GRID �� ���������� - ��� ������� �������� (����������� ��)
+  # �� ������� ���� ������� �� 10-20%, ����� 50%+
+  grid_by_horizon:
+    "60":   # 1 ���
+      tp_grid_pct: [5.0, 7.0, 10.0, 12.0, 15.0, 20.0, 25.0]
+      sl_grid_pct: [2.0, 3.0, 4.0, 5.0, 7.0, 10.0]
+    "120":  # 2 ����
+      tp_grid_pct: [7.0, 10.0, 12.0, 15.0, 20.0, 25.0, 30.0]
+      sl_grid_pct: [2.5, 3.5, 5.0, 7.0, 10.0, 12.0]
+    "240":  # 4 ����
+      tp_grid_pct: [10.0, 12.0, 15.0, 20.0, 25.0, 30.0, 40.0]
+      sl_grid_pct: [3.0, 4.0, 5.0, 7.0, 10.0, 15.0]
+    "480":  # 8 �����
+      tp_grid_pct: [12.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0]
+      sl_grid_pct: [3.5, 5.0, 7.0, 10.0, 12.0, 15.0]
+    "1440": # 1 ����
+      tp_grid_pct: [15.0, 20.0, 25.0, 30.0, 40.0, 50.0, 60.0]
+      sl_grid_pct: [4.0, 5.0, 7.0, 10.0, 15.0, 20.0]
+    "2880": # 2 ���
+      tp_grid_pct: [20.0, 25.0, 30.0, 40.0, 50.0, 60.0, 80.0]
+      sl_grid_pct: [5.0, 7.0, 10.0, 12.0, 15.0, 20.0]
+    "4320": # 3 ���
+      tp_grid_pct: [25.0, 30.0, 40.0, 50.0, 60.0, 80.0, 100.0]
+      sl_grid_pct: [6.0, 8.0, 10.0, 12.0, 15.0, 20.0, 25.0]
+
+  router:
+    route_metric: "p_win_cond"   # p_win | p_win_cond
+    threshold_p60: 15
+    threshold_p70: 22
+    threshold_p90: 30
+
+  # ������������ ������ (backward-compat)
+  threshold_p60: 15
+  threshold_p70: 22
+  threshold_p90: 30
+
+  # Default grid (���� �������� �� ������ � grid_by_horizon)
+  grid:
+    tp_grid_pct: [10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0, 60.0, 80.0, 100.0]
+    sl_grid_pct: [3.0, 5.0, 7.0, 10.0, 12.0, 15.0, 20.0, 25.0]
+    conservative_same_candle_lose: true
+
+  tp_grid_pct: [10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0, 60.0, 80.0, 100.0]
+  sl_grid_pct: [3.0, 5.0, 7.0, 10.0, 12.0, 15.0, 20.0, 25.0]
+  conservative_same_candle_lose: true
+
+  label_per_tick: 50
+  # �����: label_min_age_minutes = ������������ �������� (3 ���)
+  label_min_age_minutes: 4320
+  label_max_candles: 18000
+  label_prefer_perp: true
+
+  trainer:
+    enabled: true
+    retrain_every_hours: 9.0   # ���� ��������� - ������ ������ ���
+    cooldown_hours: 4.0
+    min_new_labeled: 100       # ������ ������� ��� ��������
+
+    val_fraction: 0.15
+
+    use_touch_model: true
+    touch_label_source: "hit_kind"
+    touch_positive_kinds: ["tp", "sl", "both"]
+    touch_negative_kind: "none"
+    barrier_train_only_touch: true
+
+    async_enabled: true
+    async_mode: "process"
+    async_poll_seconds: 2.0
+    max_train_minutes: 60      # ������ ������� �� ��������
+    block_main_while_training: false
+    skip_labeling_while_training: false
+
+    status_file: "models/gb/train_status.json"
+
+    max_rows_regression: null
+    max_rows_classifier_per_cell: 4000
+    metadata_file: "metadata.json"
+
+    catboost_iterations: 1500   # ������ ��������
+    catboost_depth: 8
+    catboost_learning_rate: 0.025
+    catboost_loss_reg: "RMSE"
+    catboost_loss_cls: "Logloss"
+
+    artifacts_dir: "models/gb"
+
+  predictor:
+    enabled: true
+    use_touch_inference: true
+    touch_gate_min_prob: 0.05
+
+    tp_from_mfe_coef: 0.65
+    sl_from_mae_coef: 1.10
+
+    # ����������� ������ TP/SL
+    min_tp_pct: 5.0     # ������� 5% TP (���� 0.5%)
+    max_tp_pct: 150.0   # �������� 150% TP
+    min_sl_pct: 2.0     # ������� 2% SL (���� 0.5%)
+    max_sl_pct: 30.0    # �������� 30% SL
+
+    allow_pick_best_horizon: true
+
+  include_top_factors_in_msg: true
+  include_model_version_in_msg: true
+  route_fanout: false
+
+  thresholds:
+    t60: 15
+    t70: 22
+    t90: 30
+
+# ===========================
+#  Trading-���� (tickets/policy)
+#  ��������: ����������� ���������, ������������ utility
+# ===========================
+gb_trading:
+  enabled: true
+  db_path: "data/gradient_store.sqlite"
+
+  # ������������� maintenance tick (TTL/������������ �������)
+  maintenance_tick_seconds: 60  # ��������� ��� ������� ����������
+
+  # ����������� ��������� ��� policy
+  allowed_horizons_minutes: [60, 120, 240, 480, 1440, 2880, 4320]
+
+  tickets:
+    scope: "symbol"
+    max_active_per_symbol: 1
+    stable_best_required: 2
+    allow_updates: true
+    allow_flips: true
+    update_min_delta_tp_pct: 5.0   # ������ �������� ��������� (���� 3.0)
+    update_min_delta_sl_pct: 5.0   # ������ �������� ��������� (���� 3.0)
+
+  utility:
+    fees_bps: 8.0
+    slippage_bps: 6.0
+    time_cost_bps_per_hour: 0.2    # ��������� - ������� ������� (���� 0.7)
+    update_penalty_bps: 5.0        # ��������� - ������ ���������� (���� 3.0)
+    flip_penalty_bps: 20.0         # ��������� - ����� ������� (���� 15.0)
+    prefer_large_moves_power: 1.35  # ��������� - ������������ ������� �������� (���� 1.20)
+    
+    # ����� ������������ UTILITY ��� �������� POLICY
+    # ����� �� TTL close (���� �� ����� �� TP - ������ ������!)
+    ttl_close_penalty_multiplier: 0.3   # utility * 0.3 ��� TTL
+    # ����� �� TP hit (���� ���������� - ������� ������!)
+    tp_hit_bonus_multiplier: 1.5        # utility * 1.5 ��� TP
+    # ����� �� SL hit (���� �������� - ������ ������)
+    sl_hit_penalty_multiplier: 0.7      # utility * 0.7 ��� SL
+
+  policy:
+    mode: "ml"        # bootstrap | ml
+    ml_enabled: true
+    models_dir: "models/gb_policy"
+
+    # ��������� �������� policy ���� � bootstrap
+    train_enabled: true
+
+    # ����������� ������ ��� ��������
+    min_edge_to_open: 2.0        # ������� 2% edge (���� 0.8)
+    min_score_to_open: 25.0      # ����������� ����� (���� 22.0)
+    min_confidence_to_open: 0.0
+    
+    # ����� ��������: ����������� TP ��� �������� �������
+    min_tp_pct: 5.0              # �� ��������� ���� TP < 5%
+
+    min_update_interval_seconds: 300   # ���� ���������� (���� 120)
+    update_min_edge_delta: 0.5         # ������ delta ��� update (���� 0.25)
+    update_min_score_delta: 3.0        # ������ delta ��� update (���� 2.0)
+    big_update_edge_delta: 1.5         # ������ delta ��� big update (���� 0.8)
+
+    flip_min_edge_advantage: 1.0       # ������ ������������ ��� flip (���� 0.6)
+    min_confidence_to_flip: 0.0
+
+    close_on_ttl: true
+    close_on_tp_sl: true
+
+  training_controller:
+    enabled: true
+
+    # ������ ������ train_policy_if_needed()
+    tick_seconds: 120   # ���� (���� 60)
+
+    min_new_labeled: 100        # ������ ������� (���� 40)
+    min_train_interval_minutes: 120   # ���� �������� (���� 40)
+    max_train_minutes: 60
+    accept_min_utility_improvement: 0.0
+    rollback_on_degradation: true
+
+# ===========================
+#  Telegram: �������� ������� + retry
+# ===========================
+telegram:
+  max_queue: 300
+  resend_attempts: 6
+  resend_backoff: 0.6
+  timeout_seconds: 8.0
+  backoff_max_seconds: 20.0
+
+# ===========================
+#  Telegram GB (3 ������/3 chat_id)
+# ===========================
+telegram_gb:
+  enabled: true
+  bot60:
+    enabled: true
+    token: "8229129856:AAHHe2BzLT50Cy-hAFxH6q1k1Eme97PTcWQ"
+    chat_id: "-1003667461229"
+    message_thread_id: 2
+  bot70:
+    enabled: true
+    token: "8355924582:AAEVw79iRYDTPotTWd-iJLSNAMeKoj71Bgc"
+    chat_id: "-1003667461229"
+    message_thread_id: 3
+  bot90:
+    enabled: true
+    token: "8180653850:AAHaMinuhV8ixSD69r6H_1SxAQYOI8lsMr4"
+    chat_id: "-1003667461229"
+    message_thread_id: 4
+
+# ===========================
+#  Telegram main
+# ===========================
+telegram_main:
+  enabled: true
+  token: "8044203758:AAFu62FFRkp6nxZO4gD8_HgX62XpSiSiAWk"
+  chat_id: "-1003180335731"
+  message_thread_id: null
+
+# ===========================
+#  Telegram trading signals (��� trading-����)
+# ===========================
+telegram_trading:
+  enabled: true
+  token: "8585520219:AAGE8MhLGqdDWmH_t2uGCdGIolpFuwixL6o"
+  chat_id: "-1003577340387"
+  message_thread_id: null
+
+# ===========================
+#  �����������
+# ===========================
+logging:
+  level: "INFO"
+  format: "%(asctime)s [%(levelname)s] [%(name)s] %(message)s"
+  file: "logs/bot.log"
+  rotate_max_bytes: 10485760
+  rotate_backup_count: 5
